@@ -1,0 +1,76 @@
+openapi: 3.0.3
+info:
+  title: STB Bank API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+paths:
+  /api/register:
+    post:
+      summary: Register a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 6 }
+      responses:
+        '201':
+          description: Registered
+  /api/login:
+    post:
+      summary: Login and get JWT
+      responses:
+        '200':
+          description: Auth success
+  /api/accounts:
+    get:
+      summary: Get current user accounts
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Account list
+  /api/transactions/history/{accountId}:
+    get:
+      summary: Get account transaction history
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: accountId
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: History list
+  /api/transactions/transfer:
+    post:
+      summary: Execute transfer
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fromAccountId, toAccountId, amountCents]
+              properties:
+                fromAccountId: { type: integer }
+                toAccountId: { type: integer }
+                amountCents: { type: integer, minimum: 1 }
+                label: { type: string }
+      responses:
+        '201':
+          description: Transfer done
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

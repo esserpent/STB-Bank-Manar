@@ -1,0 +1,14 @@
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Symfony / PHP
+backend/vendor/
+backend/var/
+backend/.env.local
+backend/config/jwt/*.pem
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/*.log

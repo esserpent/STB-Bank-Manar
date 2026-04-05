@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: stb_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: stb_bank
+      MYSQL_USER: stb
+      MYSQL_PASSWORD: stb_password
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - '3306:3306'
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      retries: 10
+      timeout: 20s
+
+  # API .NET - Uncomment to use Docker
+  # api:
+  #   build:
+  #     context: ./backend-dotnet/StbBank.Api
+  #     dockerfile: Dockerfile
+  #   container_name: stb_api
+  #   restart: unless-stopped
+  #   environment:
+  #     ASPNETCORE_ENVIRONMENT: Production
+  #     DB_CONNECTION_STRING: Server=mysql;Port=3306;Database=stb_bank;User Id=stb;Password=stb_password;
+  #     JWT_SECRET: ${JWT_SECRET}
+  #   ports:
+  #     - '8080:80'
+  #     - '8443:443'
+  #   depends_on:
+  #     mysql:
+  #       condition: service_healthy
+
+volumes:
+  db_data:
